@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cebu Culinary TourNet</title>
+
+<style>
+/* PRESERVING YOUR EXACT BASE STYLES */
+body{
+  font-family: 'Segoe UI', Cambria, serif; /* Added Segoe for a cleaner pro look */
+  margin: 0;
+  color: #354024;
+  background-image: url('https://i.pinimg.com/1200x/bc/be/f1/bcbef10ecb9ca82c119344239c09de30.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(180, 200, 160, 0.4); /* Slightly adjusted for professional clarity */
+  z-index: -1;
+  pointer-events: none;
+}
+
+header{
+  background: #354024;
+  color: #E5D7C4;
+  text-align: center;
+  padding: 30px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+nav{
+  background: #889063;
+  text-align: center;
+  padding: 10px;
+  position: sticky;
+  top: 125px; /* Adjusted to fit the header better */
+  z-index: 10;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* IMPROVISED BUTTON ANIMATIONS */
+nav button{
+  margin: 0 10px;
+  padding: 12px 25px;
+  background: #354024;
+  color: #E5D7C4;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.4s ease;
+  border-radius: 4px;
+}
+
+nav button:hover{
+  background: #E5D7C4;
+  color: #354024;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+#home{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 70vh;
+  text-align: center;
+  padding: 20px;
+  background: transparent; /* Keeping home clear */
+}
+
+#home h1{
+  font-size: 4em;
+  color: #0A3323;
+  cursor: pointer;
+  transition: all 0.5s ease;
+  z-index: 1;
+  text-shadow: 2px 2px 8px rgba(255,255,255,0.3);
+}
+
+#home h1:hover{
+  color: #105666;
+  transform: scale(1.08);
+}
+
+#home p{
+  color: #105666;
+  font-size: 1.4em;
+  margin-top: 10px;
+}
+
+/* IMPROVISED SECTION ANIMATION */
+section{
+  display: none;
+  padding: 40px 20px;
+  max-width: 1100px;
+  margin: 30px auto;
+  background: rgba(255, 255, 255, 0.9); /* More professional backdrop */
+  border-radius: 15px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+  animation: slideUp 0.6s ease-out; /* NEW ANIMATION */
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#home{
+  display: block;
+}
+
+#searchBar{
+  width: 80%;
+  max-width: 500px;
+  padding: 15px;
+  margin: 0 auto 40px auto;
+  display: block;
+  border-radius: 30px;
+  border: 2px solid #354024;
+  background: #FFFFFF;
+  color: #354024;
+  font-size: 1.1em;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.restaurants{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.card{
+  background: #fdfaf5; /* Lighter back for text clarity */
+  width: 300px;
+  margin: 0;
+  padding: 0;
+  border-radius: 15px;
+  color: #354024;
+  text-align: center;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.card h2 { margin: 15px 0; color: #354024; }
+
+.card img{
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 0;
+  transition: 0.5s;
+}
+
+.card:hover{
+  transform: translateY(-15px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.card:hover img {
+  transform: scale(1.1);
+}
+
+button{
+  padding: 12px 25px;
+  background: #354024;
+  color: #E5D7C4;
+  border: none;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+button:hover{
+  background: #889063;
+  color: white;
+}
+
+.page img{
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  margin: 20px 0;
+  border-radius: 15px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.official-info {
+  background: #fdfaf5;
+  padding: 25px;
+  border-left: 8px solid #354024;
+  margin-top: 20px;
+  border-radius: 0 10px 10px 0;
+}
+
+.star-rating {
+  color: #FFD700;
+  font-size: 1.4em;
+  margin-top: 5px;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Cebu Culinary TourNet</h1>
+  <p>Discover the Best Cebuano Food</p>
+</header>
+
+<nav>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('about')">About</button>
+  <button onclick="showPage('contact')">Contact</button>
+</nav>
+
+<section id="home">
+  <h1 onclick="showPage('restaurants')">Cebu Culinary TourNet</h1>
+  <p>Click the title to explore restaurants</p>
+</section>
+
+<section id="restaurants">
+<input type="text" id="searchBar" placeholder="Search for your favorite Cebuano dish..." onkeyup="searchRestaurant()">
+
+<div class="restaurants">
+  <div class="card">
+    <img src="https://scontent.fceb6-3.fna.fbcdn.net/v/t1.15752-9/630238479_2308335573023515_4317957420840462781_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=9f807c&_nc_eui2=AeHAC56ArHxqvXsY0p-Yne97JVadMxs_P8clVp0zGz8_x72OzdYe1pv4LTDAtEF7JoEM1c2WETIb8I8rR_P3pk_x&_nc_ohc=8skLFSeFsFoQ7kNvwFuMpWw&_nc_oc=AdqjWfe-1CRUKvyn702AOnxFJk1MQ7DsGHUzw0JVVpWQMZVcT7_9CpeWBQskNaMG_nc&_nc_zt=23&_nc_ht=scontent.fceb6-3.fna&_nc_ss=8&oh=03_Q7cD4wHOj0_fhZ7PkirdzaRb3W4u2431OF96b5mpN9O61rFgig&oe=69E34D8D">
+    <h2>House of Lechon</h2>
+    <div class="star-rating">★★★★★</div>
+    <button onclick="showPage('lechon1')">View Details</button>
+  </div>
+
+  <div class="card">
+    <img src="https://scontent.fceb6-1.fna.fbcdn.net/v/t1.15752-9/648763721_1724269015583092_5905816366937652686_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=9f807c&_nc_eui2=AeFMfJ1o0Psrc4ShGaHy6V7rdxNiSdbonFJ3E2JJ1uicUjgUHr8eUkfcB68v7nIN_cXcjMOeJtnsBNvkJL3vAd7D&_nc_ohc=kzR5xasAUQ8Q7kNvwFJppJv&_nc_oc=AdoX_wSFc2_tP8frWuxBzh93a7b6jtjPiCoAzySZFNVHqNexPZSbYxGJoGCN1yDcVVs&_nc_zt=23&_nc_ht=scontent.fceb6-1.fna&_nc_ss=8&oh=03_Q7cD4wHrnBqMNIvU_F_9LfOtarlVL0MVfR750U9tYxkYG1xCfA&oe=69E34A65">
+    <h2>Rico's Lechon</h2>
+    <div class="star-rating">★★★★☆</div>
+    <button onclick="showPage('lechon2')">View Details</button>
+  </div>
+
+  <div class="card">
+    <img src="https://scontent.fceb6-1.fna.fbcdn.net/v/t1.15752-9/642698744_1717161882601617_7127221804477237010_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=9f807c&_nc_eui2=AeHk4gb1NjST6jUgm9iASNZttz_TEa4h20e3P9MRriHbR3jbIOguqnUAQUy-gqsvv1i4hPhJ9egvEOcb-95yM67G&_nc_ohc=XY1fpTa9d-MQ7kNvwGjx63m&_nc_oc=AdonAc8z6tbr5wRHE81AXNlt0PE-s-MNJx0__RgECWgPwIJSnxQko-E6k0q2nSTpa8Y&_nc_zt=23&_nc_ht=scontent.fceb6-1.fna&_nc_ss=8&oh=03_Q7cD4wHaop0K_V8w_J2lUZFgBWs0n9BjT5tXbLAQ5b5FKqZvkA&oe=69E349E9">
+    <h2>Zubuchon</h2>
+    <div class="star-rating">★★★★☆</div>
+    <button onclick="showPage('lechon3')">View Details</button>
+  </div>
+
+  <div class="card">
+    <img src="https://scontent.fceb6-1.fna.fbcdn.net/v/t1.15752-9/641376781_1968330797117094_622214562628984958_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=9f807c&_nc_eui2=AeGiDC3F2yyBZQNw_CNaFwokkMG3-Car6pCQwbf4JqvqkGT-131DwJDc6QCC_jvWT9difLp9oWzy_xrXPrjr-aq9&_nc_ohc=d6ruKwzCHFwQ7kNvwHuBPdG&_nc_oc=AdpbxnXZFIsYhmgDC3g7ynKzZ-MZ0pMFjSibm75vtYB5Z6e6Uj5Lluw3uq4os0e5e14&_nc_zt=23&_nc_ht=scontent.fceb6-1.fna&_nc_ss=8&oh=03_Q7cD4wFNh0Td95g1JoK0Pz9J6gUCxlYzDS4JhNiWndrhxTvY5w&oe=69E33820">
+    <h2>Larsian BBQ</h2>
+    <div class="star-rating">★★★★☆</div>
+    <button onclick="showPage('bbq')">View Details</button>
+  </div>
+
+  <div class="card">
+    <img src="https://scontent.fceb6-1.fna.fbcdn.net/v/t1.15752-9/652846353_1461554848962956_575857910330257833_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=9f807c&_nc_eui2=AeGJEc_whwyktIes8Xu7T9vPU-3zgKPuKVxT7fOAo-4pXFRfjAHxRHwx6-N91pMWbZqWpfkSaKPEsGsR-0RDg1Aq&_nc_ohc=3tuQyZTtJzsQ7kNvwGUeg21&_nc_oc=Adp1Gji-8voQ_lbxt6C74mcQMOTx2-dHtv7cgmhBN2u4IrtCgnNm_hiLGXnqaQ-pXA4&_nc_zt=23&_nc_ht=scontent.fceb6-1.fna&_nc_ss=8&oh=03_Q7cD4wEdoWFvR2BT_VuppdnwUFUuTedwC4C6QNFhjFfqvn1V_A&oe=69E350D6">
+    <h2>Pungko-Pungko</h2>
+    <div class="star-rating">★★★☆☆</div>
+    <button onclick="showPage('pungko')">View Details</button>
+  </div>
+
+  <div class="card">
+    <img src="https://scontent.fceb2-2.fna.fbcdn.net/v/t1.15752-9/640733110_4644979379117865_218948705618144342_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=9f807c&_nc_eui2=AeH9TcuAN0CBD6mpaJbJ8PDDWg8jKoOhb31aDyMqg6Fvfb4RnJiAoI6rIrkp2Ok4xv5Cy-QmXouXTkr04XBonkn0&_nc_ohc=9JHfcbx8Uv4Q7kNvwEZaiSE&_nc_oc=Adp8vyxSMIp-fFmQ3MVaTz3BGj6uxcCGPddHNSAhkq1XOIyH9i7pTiufDkrv7VJQ0LM&_nc_zt=23&_nc_ht=scontent.fceb2-2.fna&_nc_ss=8&oh=03_Q7cD4wEf2JaG_uFIyokobM6lrgbcXu2kvNGlIdGQJbEO2NqRmQ&oe=69E33B61">
+    <h2>STK ta Bay</h2>
+    <div class="star-rating">★★★★☆</div>
+    <button onclick="showPage('seafood')">View Details</button>
+  </div>
+
+  <div class="card">
+    <img src="https://scontent.fceb2-2.fna.fbcdn.net/v/t1.15752-9/649373432_1603144284235541_6835065485653946335_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=9f807c&_nc_eui2=AeFs-Yb89BdzpaSgyjoNaXL88GWKM-Jk-GvwZYoz4mT4a5lLosS4ZqHuDdbHW9diaZGq7ORYA2QkYtpsSc1iQjy0&_nc_ohc=yuEmzh12fOgQ7kNvwG5CBo3&_nc_oc=AdoM9VwQNrK_wtRGHhJrTQ18IcdE5UL40VWNgWFE9zC3MC8XAVD81RYJKfvb21tTVbk&_nc_zt=23&_nc_ht=scontent.fceb2-2.fna&_nc_ss=8&oh=03_Q7cD4wGX8t_kX9HYrjqaNx3HVv-q93dxwOyJosiImaFfnArIBg&oe=69E33227">
+    <h2>Ngohiong</h2>
+    <div class="star-rating">★★★☆☆</div>
+    <button onclick="showPage('ngohiong')">View Details</button>
+  </div>
+</div>
+</section>
+
+<section id="lechon1">
+  <h1>House of Lechon</h1>
+  <div class="star-rating">★★★★★</div>
+  <img src="https://scontent.fceb6-4.fna.fbcdn.net/v/t1.15752-9/650285014_941182188395794_2584118589684280145_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=9f807c&oh=03_Q7cD4wEJ3Lx7hgJaEDyAOyOoILUHGOGTDvx_S-erN4wBoHQxaw&oe=69E33F18">
+  <h3>Menu Specialties</h3>
+  <ul>
+    <li>Whole Lechon</li>
+    <li>Lechon Belly</li>
+    <li>Lechon Kawali</li>
+    <li>Lechon Sandwich</li>
+  </ul>
+  <a href="https://www.facebook.com/HouseOfLechonOfficial" target="_blank"><button>Visit Facebook Page</button></a>
+  <button onclick="showPage('restaurants')">Back to Explorer</button>
+</section>
+
+<section id="lechon2">
+  <h1>Rico's Lechon</h1>
+  <div class="star-rating">★★★★☆</div>
+  <img src="https://scontent.fceb2-2.fna.fbcdn.net/v/t1.15752-9/648754043_1267863125270432_607366831817410135_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=9f807c&oh=03_Q7cD4wG9AQFzr_4QcwdoDHUKV7AVvk2aPXHAGGL5YP-o0_CAiQ&oe=69E322C5">
+  <h3>Menu Specialties</h3>
+  <ul>
+    <li>Original Lechon</li>
+    <li>Spicy Lechon</li>
+    <li>Lechon Belly</li>
+    <li>Lechon Rolls</li>
+  </ul>
+  <a href="https://www.facebook.com/RicosLechonOfficial" target="_blank"><button>Visit Facebook Page</button></a>
+  <button onclick="showPage('restaurants')">Back to Explorer</button>
+</section>
+
+<section id="lechon3">
+  <h1>Zubuchon</h1>
+  <div class="star-rating">★★★★☆</div>
+  <img src="https://scontent.fceb6-1.fna.fbcdn.net/v/t1.15752-9/648869852_1363637162236454_465144957220545464_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=9f807c&oh=03_Q7cD4wEesWIxvngMf9vMT-eNnRp67_pAb66rqblNgjpx2AwIBQ&oe=69E32CBC">
+  <h3>Menu Specialties</h3>
+  <ul>
+    <li>Lechon Belly</li>
+    <li>Lechon Spareribs</li>
+    <li>Lechon Kawali</li>
+    <li>Lechon Bites</li>
+  </ul>
+  <a href="https://www.facebook.com/ZubuchonOfficial" target="_blank"><button>Visit Facebook Page</button></a>
+  <button onclick="showPage('restaurants')">Back to Explorer</button>
+</section>
+
+<section id="bbq">
+  <h1>Larsian BBQ</h1>
+  <div class="star-rating">★★★★☆</div>
+  <img src="https://scontent.fceb6-4.fna.fbcdn.net/v/t1.15752-9/649445093_923780680354627_2827526981262559669_n.jpg?stp=dst-jpg_p480x480_tt6&_nc_cat=111&ccb=1-7&_nc_sid=0024fc&oh=03_Q7cD4wETUl11RXWIqL2tXKR63otrUw2srbWzVHuPEjjXSWsHqA&oe=69E33054">
+  <h3>Menu Specialties</h3>
+  <ul>
+    <li>BBQ Chicken</li>
+    <li>Pork BBQ</li>
+    <li>Beef BBQ</li>
+    <li>Grilled Seafood</li>
+  </ul>
+  <a href="https://www.facebook.com/LarsianCebu" target="_blank"><button>Visit Facebook Page</button></a>
+  <button onclick="showPage('restaurants')">Back to Explorer</button>
+</section>
+
+<section id="pungko">
+  <h1>Pungko-Pungko</h1>
+  <div class="star-rating">★★★☆☆</div>
+  <img src="https://scontent.fceb2-2.fna.fbcdn.net/v/t1.15752-9/652065322_733251226538757_1248618104587974923_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=9f807c&oh=03_Q7cD4wFX72nSOHgBP8DzhcQCTqpLlPAY2MgR-Q2_u8mdp0dO8Q&oe=69E33AA3">
+  <h3>Menu Specialties</h3>
+  <ul>
+    <li>Fried Fish</li>
+    <li>Inasal Chicken</li>
+    <li>Pork Sisig</li>
+    <li>Vegetable Dishes</li>
+  </ul>
+  <a href="https://www.facebook.com/PungkoPungkoCebu" target="_blank"><button>Visit Facebook Page</button></a>
+  <button onclick="showPage('restaurants')">Back to Explorer</button>
+</section>
+
+<section id="seafood">
+  <h1>STK ta Bay</h1>
+  <div class="star-rating">★★★★☆</div>
+  <img src="https://scontent.fceb2-2.fna.fbcdn.net/v/t1.15752-9/640733110_4644979379117865_218948705618144342_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=9f807c&oh=03_Q7cD4wEf2JaG_uFIyokobM6lrgbcXu2kvNGlIdGQJbEO2NqRmQ&oe=69E33B61">
+  <h3>Menu Specialties</h3>
+  <ul>
+    <li>Grilled Prawns</li>
+    <li>Grilled Squid</li>
+    <li>Seafood Platter</li>
+    <li>Fish Sinigang</li>
+  </ul>
+  <a href="https://www.facebook.com/STKtaBayCebu" target="_blank"><button>Visit Facebook Page</button></a>
+  <button onclick="showPage('restaurants')">Back to Explorer</button>
+</section>
+
+<section id="ngohiong">
+  <h1>Ngohiong</h1>
+  <div class="star-rating">★★★☆☆</div>
+  <img src="https://scontent.fceb6-1.fna.fbcdn.net/v/t1.15752-9/648756467_2816023428743612_224765425288273429_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=9f807c&oh=03_Q7cD4wG2Rbp5IyP0Pf1uS_XOmtm52C_-mcMXYHnUoG0ZxTcJRQ&oe=69E327D1">
+  <h3>Menu Specialties</h3>
+  <ul>
+    <li>Ngohiong Roll</li>
+    <li>Fried Ngohiong</li>
+    <li>Ngohiong with Sauce</li>
+    <li>Veggie Ngohiong</li>
+  </ul>
+  <a href="https://www.facebook.com/NgohiongCebu" target="_blank"><button>Visit Facebook Page</button></a>
+  <button onclick="showPage('restaurants')">Back to Explorer</button>
+</section>
+
+<section id="about">
+  <h1>About Cebu Culinary TourNet</h1>
+  <p>Cebu Culinary TourNet is dedicated to celebrating the rich and diverse food culture of Cebu...</p>
+  <div class="official-info">
+    <h3>Our Vision</h3>
+    <p>To be the leading platform showcasing Cebu’s culinary heritage...</p>
+    <h3>Our Mission</h3>
+    <ul>
+      <li>Provide a comprehensive guide to the best Cebuano dishes and restaurants.</li>
+      <li>Promote local food culture and culinary tourism in Cebu.</li>
+      <li>Support local businesses and culinary entrepreneurs through exposure.</li>
+      <li>Offer an engaging and easy-to-use platform for food enthusiasts.</li>
+    </ul>
+  </div>
+  <div class="official-info">
+    <h3>Our Headquarters</h3>
+    <p>📍 <strong>Location:</strong> Cebu City</p>
+    <p>✉️ <strong>Email:</strong> shes.taborada.swu@phinmaed.com</p>
+    <p>📞 <strong>Phone:</strong> 09099654395</p>
+  </div>
+</section>
+
+<section id="contact">
+  <h1>Contact Us</h1>
+  <div class="official-info">
+    <p><strong>Cebu Culinary TourNet Office</strong></p>
+    <p>📍 Cebu City | 📞 09099654395</p>
+  </div>
+  <hr>
+  <h3>Send us a message</h3>
+  <input type="text" placeholder="Your Name" style="width:100%; padding:10px; margin-bottom:10px; border-radius:5px; border:1px solid #ccc;"><br>
+  <input type="email" placeholder="Your Email" style="width:100%; padding:10px; margin-bottom:10px; border-radius:5px; border:1px solid #ccc;"><br>
+  <textarea placeholder="Message" rows="5" style="width: 100%; padding:10px; border-radius:5px; border:1px solid #ccc;"></textarea><br>
+  <button>Send Message</button>
+</section>
+
+<script>
+function showPage(page){
+  document.querySelectorAll("section").forEach(sec=>sec.style.display="none");
+  document.getElementById(page).style.display="block";
+  window.scrollTo(0,0); /* Smoothly scroll to top when changing pages */
+}
+
+function searchRestaurant(){
+  let input=document.getElementById("searchBar").value.toLowerCase();
+  document.querySelectorAll(".card").forEach(card=>{
+    card.style.display = card.innerText.toLowerCase().includes(input) ? "block" : "none";
+  });
+}
+</script>
+
+</body>
+</html>
